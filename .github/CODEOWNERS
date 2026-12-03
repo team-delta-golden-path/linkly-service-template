@@ -1,0 +1,3 @@
+# Every pull request automatically asks the whole delta team for review.
+# One approval from someone other than the author is enough to merge (see ADR-0003).
+* @team-delta-golden-path/delta
