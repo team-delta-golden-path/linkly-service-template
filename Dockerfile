@@ -1,5 +1,6 @@
 # SMOKE TEST - minimal image to exercise the shared build workflow.
 FROM alpine:3.23
+RUN apk upgrade --no-cache
 RUN adduser -D -u 10001 app
 COPY app/ /srv/
 USER 10001
