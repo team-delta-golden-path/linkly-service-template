@@ -1,6 +1,6 @@
 name: Build
 
-# Calls the shared build workflow (build, SBOM, scan) from linkly-workflows by release tag.
+# Calls the shared build workflow (build, SBOM, scan) from linkly-workflows, pinned to a release tag.
 on:
   pull_request:
     branches: [main]

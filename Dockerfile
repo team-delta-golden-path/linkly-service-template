@@ -1,5 +1,8 @@
-# SMOKE TEST - minimal image to exercise the shared build workflow.
+# Starter image for a Linkly service. Replace the app, keep the shape:
+# small base, patched packages, non-root user, port 8080, /healthz.
 FROM alpine:3.23
+# Pull in fixed versions of base packages. Without this, known high findings
+# in the base image fail the shared build workflow's scan.
 RUN apk upgrade --no-cache
 RUN adduser -D -u 10001 app
 COPY app/ /srv/
