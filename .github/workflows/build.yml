@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    uses: team-delta-golden-path/linkly-workflows/.github/workflows/build.yml@feature/push-sign-images-workflow
+    uses: team-delta-golden-path/linkly-workflows/.github/workflows/build.yml@v2.0.0
 
   show-digest:
       needs: build
