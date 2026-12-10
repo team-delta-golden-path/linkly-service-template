@@ -1,0 +1,13 @@
+name: Build
+
+# Calls the shared build workflow (build, SBOM, scan) from linkly-workflows, pinned to a release tag.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: team-delta-golden-path/linkly-workflows/.github/workflows/build.yml@v1.0.0
