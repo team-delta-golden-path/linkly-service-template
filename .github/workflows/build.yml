@@ -1,5 +1,6 @@
 name: Build, Scan, Push and Sign
 
+# Calls the shared build workflow (build, SBOM, scan, push and sign) from linkly-workflows, pinned to a release tag.
 on:
   pull_request:
     branches: [main]  # PRs: build, SBOM, scan only
