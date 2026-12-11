@@ -13,12 +13,3 @@ permissions:
 jobs:
   build:
     uses: team-delta-golden-path/linkly-workflows/.github/workflows/build.yml@v2.0.0
-
-  show-digest:
-      needs: build
-      runs-on: ubuntu-latest
-      steps:
-          - name: Print digest from shared workflow
-            env:
-              DIGEST: ${{ needs.build.outputs.digest }}
-            run: echo "digest=$DIGEST"
