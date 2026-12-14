@@ -22,7 +22,6 @@ Copy the folder for your language into the root of your repo, then change the la
 | Template | Final image | Runs as |
 |----------|-------------|---------|
 | python | python:3.12-slim | 10001 |
-| node | node:22-alpine | 1000 |
 | go | distroless static (no shell) | 65532 |
 
 | Rule | Why |
