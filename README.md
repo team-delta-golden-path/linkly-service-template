@@ -26,12 +26,12 @@ Copy the folder for your language into the root of your repo, then change the la
 
 | Rule | Why |
 |------|-----|
-| Pinned base version, never `latest` | Same build today and next month |
+| Base image pinned by digest, Dependabot bumps it weekly | Same build every time, and patches still arrive through a reviewed PR |
 | Multi-stage build | Build tools stay in the first stage, final image is small |
 | Dependency file copied before the code | Docker reuses the install layer when only code changes |
 | `.dockerignore` | Keeps `.git`, `.env` and keys out of the image |
 | Numeric non-root `USER` | Required by the chart's `runAsNonRoot` |
-| `--no-cache-dir` / `npm ci` | No package cache left in the image |
+| `--no-cache-dir` | No pip cache left in the image |
 | `CMD` in `["exec", "form"]` | App gets stop signals, so pods shut down cleanly |
 | Logs to stdout (`PYTHONUNBUFFERED`) | `kubectl logs` and CloudWatch can see them |
 | No `HEALTHCHECK` | Kubernetes ignores it. The chart's probes hit `/healthz` instead |
