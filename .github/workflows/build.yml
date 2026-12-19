@@ -13,4 +13,4 @@ permissions:
 
 jobs:
   build:
-    uses: team-delta-golden-path/linkly-workflows/.github/workflows/build.yml@v2.0.1
+    uses: team-delta-golden-path/linkly-workflows/.github/workflows/build.yml@v2.0.2
