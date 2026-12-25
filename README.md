@@ -1,16 +1,19 @@
 # linkly-service-template
 
-Starting point for every new Linkly service: Dockerfile, shared pipeline and Helm values, so a service goes live in 30 minutes.
+Starting point for every new Linkly service: Dockerfile and shared pipeline, so a service goes live in 30 minutes.
 
 New services are created from this template automatically by the platform's front door. Do not copy it by hand.
 
-What will live here (being built):
+What is here:
 
 | Part | Purpose |
 | --- | --- |
-| `Dockerfile` | Standard, small container image |
-| `.github/workflows/` | Calls the shared pipeline: build once, scan, SBOM, sign, push to ECR |
-| `chart-values.yaml` | Values for the shared Helm chart: HTTPS route, health checks, dashboard |
+| `Dockerfile` | Small starter image (Alpine with httpd) that serves `app/` on port 8080 |
+| `app/` | Placeholder app with `/healthz` |
+| `templates/` | Dockerfiles for python and go |
+| `.github/workflows/build.yml` | Calls the shared pipeline: build once, scan, SBOM, sign, push to ECR |
+
+The HTTPS route, health checks and dashboard come from the shared Helm chart in `linkly-gitops`, so there are no chart values in this repo.
 
 Branching: `main` only, changes by pull request with one approval. See ADR-0003 in `linkly-golden-path`.
 
