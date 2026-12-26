@@ -10,7 +10,7 @@ What is here:
 | --- | --- |
 | `Dockerfile` | Small starter image (Alpine with httpd) that serves `app/` on port 8080 |
 | `app/` | Placeholder app with `/healthz` |
-| `templates/` | Dockerfiles for python and go |
+| `templates/` | Starter apps for go and python, chosen on the request form |
 | `.github/workflows/build.yml` | Calls the shared pipeline: build once, scan, SBOM, sign, push to ECR |
 
 The HTTPS route, health checks and dashboard come from the shared Helm chart in `linkly-gitops`, so there are no chart values in this repo.
@@ -24,7 +24,7 @@ Copy the folder for your language into the root of your repo, then change the la
 
 | Template | Final image | Runs as |
 |----------|-------------|---------|
-| python | python:3.12-slim | 10001 |
+| python | python:3.15-alpine | 10001 |
 | go | distroless static (no shell) | 65532 |
 
 | Rule | Why |
