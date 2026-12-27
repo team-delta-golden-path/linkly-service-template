@@ -1,41 +1,35 @@
-# linkly-service-template
+# Linkly service template
 
-Starting point for every new Linkly service: Dockerfile and shared pipeline, so a service goes live in 30 minutes.
+This repository supplies the Go and Python starter apps and the build workflow for new Linkly services. Both starters include a health check so Kubernetes can tell when the app is ready.
 
-New services are created from this template automatically by the platform's front door. Do not copy it by hand.
+## How it works
 
-What is here:
+1. Choose a starter on the **New service** form. After approval and merge, the platform copies the selected folder into the root of your new repository and adds the shared build workflow.
+2. Each pull request to `main` builds an image and scans its software packages. A push to `main` repeats the checks, publishes the image to Amazon’s container registry and signs it.
 
-| Part | Purpose |
+## What's inside
+
+| Path | What it does |
 | --- | --- |
-| `Dockerfile` | Small starter image (Alpine with httpd) that serves `app/` on port 8080 |
-| `app/` | Placeholder app with `/healthz` |
-| `templates/` | Starter apps for go and python, chosen on the request form |
-| `.github/workflows/build.yml` | Calls the shared pipeline: build once, scan, SBOM, sign, push to ECR |
+| `templates/go/` | Starts a Go web server from `main.go`. |
+| `templates/python/` | Starts a Python web server from `app/main.py`. |
+| `Dockerfile` and `app/` | Build this repository’s own image, which serves a static health check. |
+| `.github/workflows/build.yml` | Calls the shared Linkly build workflow. |
 
-The HTTPS route, health checks and dashboard come from the shared Helm chart in `linkly-gitops`, so there are no chart values in this repo.
+## How to use it
 
-Branching: `main` only, changes by pull request with one approval. See ADR-0003 in `linkly-golden-path`.
+1. In `linkly-golden-path`, open **Issues → New issue → New service**. Choose **New Go service** or **New Python service**.
+2. Follow the request for updates. In the new repository, edit `main.go` or `app/main.py` and open a pull request against `main`.
+3. Keep the app listening on port `8080`. Check that a request to `/healthz` returns HTTP 200 when the app is healthy.
 
+## Good to know
 
-## Dockerfile templates
+- Already have code? Choose **My own code** and supply the repository and full 40-character commit ID. The platform replaces the imported `.github/` with Linkly’s configuration. Include a root `Dockerfile`.
+- The shared chart supplies routing, health checks and a dashboard. Keep deployment settings in `linkly-gitops`.
+- Changes to this template need one approval. Edit the language folder to change what new services receive.
 
-Copy the folder for your language into the root of your repo, then change the last line (`CMD` or `ENTRYPOINT`) to your app's start command. Your app must listen on port 8080 and respond on `/healthz`.
+## Learn more
 
-| Template | Final image | Runs as |
-|----------|-------------|---------|
-| python | python:3.15-alpine | 10001 |
-| go | distroless static (no shell) | 65532 |
-
-| Rule | Why |
-|------|-----|
-| Base image pinned by digest, Dependabot bumps it weekly | Same build every time, and patches still arrive through a reviewed PR |
-| Multi-stage build | Build tools stay in the first stage, final image is small |
-| Dependency file copied before the code | Docker reuses the install layer when only code changes |
-| `.dockerignore` | Keeps `.git`, `.env` and keys out of the image |
-| Numeric non-root `USER` | Required by the chart's `runAsNonRoot` |
-| `--no-cache-dir` | No pip cache left in the image |
-| `CMD` in `["exec", "form"]` | App gets stop signals, so pods shut down cleanly |
-| Logs to stdout (`PYTHONUNBUFFERED`) | `kubectl logs` and CloudWatch can see them |
-| No `HEALTHCHECK` | Kubernetes ignores it. The chart's probes hit `/healthz` instead |
-| No secrets, no `ADD` | Secrets come from the cluster at runtime. `COPY` is predictable |
+- [Starter images and build checks](docs/starter-images.md)
+- [Shared service chart](https://github.com/team-delta-golden-path/linkly-gitops/tree/main/gitops/charts/service)
+- [Why Linkly protects main](https://github.com/team-delta-golden-path/linkly-golden-path/blob/main/docs/adrs/0003-use-trunk-based-development-with-protected-main.md)
