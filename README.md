@@ -1,8 +1,24 @@
-# Linkly service template
+<p align="center">
+  <img src="assets/banner.png" alt="Linkly Service Template" width="100%">
+</p>
 
 This repository supplies the Go and Python starter apps and the build workflow for new Linkly services. Both starters include a health check so Kubernetes can tell when the app is ready.
 
 ## How it works
+
+```mermaid
+flowchart LR
+    go["Go starter"] --> repo["Your new<br/>repository"]
+    python["Python starter"] --> repo
+    workflow["Shared build<br/>workflow"] --> repo
+    repo -- "Pull request" --> scan["Build and scan"]
+    repo -- "Push to main" --> publish["Build, scan,<br/>publish and sign"]
+
+    classDef path fill:#FFCE2E,stroke:#0A5C43,stroke-width:2px,color:#10261E
+    classDef done fill:#0A5C43,stroke:#FFCE2E,stroke-width:2px,color:#FFFFFF
+    class go,python,workflow,repo,scan path
+    class publish done
+```
 
 1. Choose a starter on the **New service** form. After approval and merge, the platform copies the selected folder into the root of your new repository and adds the shared build workflow.
 2. Each pull request to `main` builds an image and scans its software packages. A push to `main` repeats the checks, publishes the image to Amazon’s container registry and signs it.
